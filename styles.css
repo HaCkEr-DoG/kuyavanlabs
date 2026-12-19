@@ -1951,7 +1951,7 @@ body input::placeholder,body textarea::placeholder {color:#52463f;opacity:1}
   border-radius:20px; background:linear-gradient(125deg,#19492a,#0a2918 85%); color:#fff9e9; display:grid; gap:20px;
   font-size:16px;line-height:1.45; grid-template-columns:minmax(0,1fr);
 }
-#enquiry h2 {color:#fff9e9;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1}
+#top #enquiry h2 {color:#fff9e9;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1}
 #top #enquiry p {color:#e4edda;max-width:65ch}
 #enquiry fieldset,.enquiry-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;min-width:0}
 #enquiry legend {font-weight:700;padding-bottom:12px}
