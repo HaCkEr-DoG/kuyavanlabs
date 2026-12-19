@@ -67,45 +67,17 @@
 
       // Safe storage helpers
       try {
-        const saved = sessionStorage.getItem('kuyavan_cart');
+        const saved = sessionStorage.getItem('kuyavan_selections');
         if (saved) cart = JSON.parse(saved);
       } catch (e) {}
 
       function saveCart() {
         try {
-          sessionStorage.setItem('kuyavan_cart', JSON.stringify(cart));
+          sessionStorage.setItem('kuyavan_selections', JSON.stringify(cart));
         } catch (e) {}
       }
 
       // -------------------------------------------------------------------
-      // 1. CURTAIN OPENING INTRO
-      // -------------------------------------------------------------------
-      const introEl = document.getElementById('curtain-intro');
-      const skipIntroBtn = document.getElementById('skip-intro-btn');
-
-      const opening = introEl.querySelector('video');
-      let timer;
-      function finish(){
-        if (!introEl.open) return;
-        clearTimeout(timer);
-        opening.pause();
-        introEl.classList.add('leaving');
-        setTimeout(() => {
-          introEl.close();
-
-        }, 420);
-      }
-      function startIntro(){
-
-        introEl.classList.remove('leaving');
-        introEl.showModal();
-        opening.currentTime = 0;
-        timer = setTimeout(finish, 9500);
-        opening.play().catch(finish);
-      }
-      opening.onended = opening.onerror = skipIntroBtn.onclick = finish;
-      introEl.oncancel = e => { e.preventDefault(); finish(); };
-      if (!prefersReducedMotion) startIntro();
       const previews = [];
 
       function buildMeshForShape(shape, hexColor) {
@@ -347,6 +319,14 @@
           card.className = `h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg ${cardBg} text-light-on-surface border border-outline-warm`;
 
           const quote = quoteURL(product.name);
+          const selectButton = document.createElement('button');
+          selectButton.type = 'button';
+          selectButton.dataset.selectProduct = product.id;
+          selectButton.onclick = () => {
+            if (cart.some(item => item.id === product.id)) openSelections();
+            else addSelection(product);
+          };
+          showSelection(selectButton);
           if (product.photo) {
 
 
@@ -372,7 +352,8 @@
               inspect.textContent = 'Customize & inspect 3D';
               card.querySelector('a').before(inspect);
             }
-            productGrid.appendChild(card);
+            card.querySelector(".quote-link").before(selectButton);
+          productGrid.appendChild(card);
             if(product.shape==='pip'){
               const photo=card.querySelector('.photo-preview');
               const stage=document.createElement('div');
@@ -414,6 +395,7 @@
             </footer>
             <a class="quote-link" href="${quote}" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
           `;
+          card.querySelector(".quote-link").before(selectButton);
           productGrid.appendChild(card);
 
           const canvas = card.querySelector(`canvas[data-product-canvas="${product.id}"]`);
@@ -432,6 +414,14 @@
         label.append(option, product.name);
         choices.append(label);
       }
+      choices.onchange = event => {
+        const product = PRODUCTS.find(p => p.id === event.target.value);
+        if (event.target.checked) addSelection(product);
+        else {
+          cart = cart.filter(item => item.id !== product.id);
+          renderCart();
+        }
+      };
       let lastRequest, enquiryId;
       enquiry.onsubmit = async event => {
         event.preventDefault();
@@ -450,27 +440,29 @@
           status.textContent = 'Check your name, city and phone number (10–15 digits).';
           return;
         }
-        const details = {customer, phone, city, products, notes:data.get('notes')};
+        const details = {customer, phone, city, products, selections:cart, notes:data.get('notes')};
         const request = JSON.stringify(details);
         if (request !== lastRequest) {
           enquiryId = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
           lastRequest = request;
         }
         status.textContent = 'Sending your enquiry…';
-        enquiry.querySelector('button').disabled = true;
+        enquiry.inert = true;
         try {
           const result = await fetch('/api/enquiries', {
             method:'POST', headers:{'Content-Type':'application/json'},
             body:JSON.stringify({...details, reference:enquiryId}), signal:AbortSignal.timeout(15000)
           });
           if (!result.ok || (await result.json()).reference !== enquiryId) throw Error();
+          cart = [];
+          renderCart();
           status.textContent = 'Thanks, ' + customer + '. We received your enquiry and will contact you about your quote.';
           enquiry.reset();
           lastRequest = null;
         } catch {
           status.textContent = 'We couldn’t confirm your enquiry. Please retry or contact us on WhatsApp.';
         } finally {
-          enquiry.querySelector('button').disabled = false;
+          enquiry.inert = false;
         }
       };
 
@@ -605,23 +597,49 @@
       const cartItemsEl = document.getElementById('cart-items');
       const cartCountBadge = document.getElementById('cart-count-badge');
 
-      const checkoutBox = document.getElementById('checkout-handoff-box');
-
+      const review = document.querySelector('#review-selections');
+      let opener;
+      function openSelections() {
+        opener = document.activeElement;
+        cartDrawer.hidden = false;
+        document.getElementById('close-cart-btn').focus();
+      }
+      function closeSelections() {
+        cartDrawer.hidden = true;
+        opener?.focus({preventScroll:true});
+      }
+      function showSelection(button) {
+        const qty = cart.filter(i => i.id === button.dataset.selectProduct).reduce((sum,i)=>sum+i.qty,0);
+        button.textContent = qty ? '✓ Selected (' + qty + ') · Review' : '+ Add to Quote';
+        button.className = qty ? 'select-product selected' : 'select-product';
+      }
+      function addSelection(product, color = '') {
+        const existing = cart.find(i => i.id === product.id && i.color === color);
+        if (existing) existing.qty = Math.min(9999, existing.qty + 1);
+        else cart.push({id:product.id, name:product.name, color, qty:1});
+        renderCart();
+      }
       function renderCart() {
-        document.getElementById('receipt').textContent = '';
-        checkoutBox.hidden = true;
+        saveCart();
+        enquiry.querySelector('[role=status]').textContent = '';
+        for (const option of choices.querySelectorAll('input')) {
+          option.checked = cart.some(i => i.id === option.value);
+        }
+        productGrid.querySelectorAll('[data-select-product]').forEach(showSelection);
         document.getElementById('start-checkout-btn').hidden = !cart.length;
         const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        review.hidden = !totalItems;
+        review.textContent = 'Review quantities (' + totalItems + ')';
         const link = document.querySelector('#cart-quote');
         link.hidden = !cart.length;
-        link.href = quoteURL(cart.map(i => i.qty + ' × ' + i.name + ' • ' + i.color + (i.customText ? ' • Text: ' + i.customText : '')).join('\n'));
+        link.href = quoteURL(cart.map(i => i.qty + ' × ' + i.name + (i.color ? ' • ' + i.color : '')).join('\n'));
         cartCountBadge.querySelector('span').textContent = String(totalItems);
 
         document.getElementById('start-checkout-btn').disabled = totalItems === 0;
 
         if (cart.length === 0) {
-          cartItemsEl.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">Your cart is empty. Pick a 3D model, keychain, or mini bot to get started.</p>';
-          checkoutBox.hidden = true;
+          cartItemsEl.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">No products selected yet. Pick a 3D model, keychain, or mini bot to get started.</p>';
+
           return;
         }
 
@@ -632,8 +650,8 @@
           row.innerHTML = `
             <div class="flex items-start justify-between gap-gutter-sm">
               <div>
-                <h3 class="font-title text-title-md text-light-on-surface">${item.name}</h3>
-                <p class="font-mono text-label-sm text-light-on-surface-variant">${item.color}${item.customText ? ' • Text: ' + item.customText.replaceAll('&','&amp;').replaceAll('<','&lt;') : ''}</p>
+                <h3 class="font-title text-title-md text-light-on-surface"></h3>
+                <p class="font-mono text-label-sm text-light-on-surface-variant"></p>
               </div>
               <button type="button" data-remove-idx="${idx}" aria-label="Remove item" class="text-light-on-surface-variant hover:text-error">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
@@ -648,38 +666,24 @@
 
             </div>
           `;
+          row.querySelector('h3').textContent = item.name;
+          row.querySelector('p').textContent = item.color;
           cartItemsEl.appendChild(row);
         });
       }
 
       document.getElementById('modal-add-to-cart').addEventListener('click', () => {
         if (!activeProduct) return;
-        const customText = activeProduct.category === 'keychains' ? customTextInput.value.trim() : '';
-        const existing = cart.find((i) => i.id === activeProduct.id && i.color === selectedColor.name && i.customText === customText);
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          cart.push({
-            id: activeProduct.id,
-            name: activeProduct.name,
-
-            color: selectedColor.name,
-            customText,
-            qty: 1
-          });
-        }
-        saveCart();
-        renderCart();
+        addSelection(activeProduct, usesFixedFinish(activeProduct) ? '' : selectedColor.name);
         modal.hidden = true;
         if (modalViewer) { modalViewer.destroy(); modalViewer = null; }
-        cartDrawer.hidden = false;
+        openSelections();
       });
 
       cartItemsEl.addEventListener('click', (e) => {
         const rem = e.target.closest('[data-remove-idx]');
         if (rem) {
           cart.splice(Number(rem.getAttribute('data-remove-idx')), 1);
-          saveCart();
           renderCart();
           return;
         }
@@ -687,53 +691,20 @@
         if (qtyBtn) {
           const idx = Number(qtyBtn.getAttribute('data-qty-idx'));
           const delta = Number(qtyBtn.getAttribute('data-qty-delta'));
-          cart[idx].qty += delta;
+          cart[idx].qty = Math.min(9999, cart[idx].qty + delta);
           if (cart[idx].qty <= 0) cart.splice(idx, 1);
-          saveCart();
           renderCart();
         }
       });
 
-      document.getElementById('open-cart-btn').addEventListener('click', () => { cartDrawer.hidden = false; });
-      document.getElementById('close-cart-btn').addEventListener('click', () => { cartDrawer.hidden = true; });
-      const bookButton = document.getElementById('start-checkout-btn');
-      bookButton.onclick = () => {
-        bookButton.hidden = true;
-        checkoutBox.hidden = false;
-        checkoutBox.elements.customer.focus();
-      };
-      let previous, reference;
-      checkoutBox.onsubmit = async event => {
-        event.preventDefault();
-        const info = Object.fromEntries(new FormData(checkoutBox));
-        const error = checkoutBox.querySelector('[role=alert]');
-        info.phone = info.phone.replaceAll(' ', '');
-        if (!/^\+?\d{10,15}$/.test(info.phone) || !info.customer.trim() || !info.city.trim()) {
-          error.textContent = 'Check your name, city and phone number (10–15 digits).';
-          return;
-        }
-        const payload = JSON.stringify({ ...info, items:cart });
-        if (payload !== previous) {
-          reference = crypto.randomUUID().replaceAll('-', '');
-          previous = payload;
-        }
-        error.textContent = 'Saving your booking…';
-        cartDrawer.inert = true;
-        try {
-          const response = await fetch('/api/bookings', { method:'POST', headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({...info, items:cart, reference}), signal:AbortSignal.timeout(15000) });
-          if (!response.ok || (await response.json()).reference !== reference) throw Error();
-          cart = [];
-          saveCart();
-          renderCart();
-          checkoutBox.reset();
-          error.textContent = '';
-          cartItemsEl.textContent = 'Booking received. We’ll contact you to confirm the details.';
-          document.getElementById('receipt').textContent = 'Booking ID: ' + reference;
-          previous = null;
-        } catch {
-          error.textContent = 'Booking unconfirmed. Retry or contact us on WhatsApp.';
-        } finally { cartDrawer.inert = false; }
+      review.onclick = openSelections;
+      document.getElementById('open-cart-btn').onclick = openSelections;
+      document.getElementById('close-cart-btn').onclick = closeSelections;
+      cartDrawer.onkeydown = e => { if (e.key === 'Escape') closeSelections(); };
+      document.getElementById('start-checkout-btn').onclick = () => {
+        cartDrawer.hidden = true;
+        enquiry.scrollIntoView({block:'start'});
+        enquiry.elements.customer.focus({preventScroll:true});
       };
 
       // Mobile menu toggle

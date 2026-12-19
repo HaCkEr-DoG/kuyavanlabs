@@ -48,14 +48,19 @@ def record(data, enquiry=False):
     if enquiry:
         products=data['products']
         if not isinstance(products,list) or not 1<=len(products)<=len(catalog): raise ValueError()
-        items=[{'id':key} for key in dict.fromkeys(products)]
+        items=data.get('selections', [{'id':key,'qty':1} for key in dict.fromkeys(products)])
+        if not isinstance(items,list) or not all(isinstance(i,dict) for i in items): raise ValueError()
+        if set(products)!={i['id'] for i in items}: raise ValueError()
     else:
         items=data['items']
     if not isinstance(items,list) or not 1<=len(items)<=100: raise ValueError()
     rows=[]
     for item in items:
         if enquiry:
-            rows.append(common+[catalog[item['id']],None,None,None,field(data['notes'],500,False),'Enquiry'])
+            finish=field(item.get('color',''),50,False)
+            if finish and (item['id']!='hex-planter' or finish not in ('Black','White','Brown')): raise ValueError()
+            if type(item['qty'])!=int or not 1<=item['qty']<=9999: raise ValueError()
+            rows.append(common+[catalog[item['id']],finish,None,item['qty'],field(data['notes'],500,False),'Enquiry'])
             continue
         qty=item['qty']
         if type(qty)!=int or not 1<=qty<=9999: raise ValueError()

@@ -11,10 +11,7 @@
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-electric-cyan selection:text-on-electric-cyan">
 
 
-<dialog id="curtain-intro" aria-label="Welcome to Kuyavan Labs">
-<video playsinline muted preload="auto" src="media/opening.mp4"></video>
-<button id="skip-intro-btn">Skip intro ↗</button>
-</dialog>
+
 
   <!-- ===================================================================== -->
   <!-- MAIN STOREFRONT SHELL                                                 -->
@@ -37,9 +34,9 @@
 
         <!-- Global Actions: Cart + Mobile Menu -->
         <div class="flex items-center gap-gutter-sm">
-          <button id="open-cart-btn" type="button" aria-label="Open shopping cart" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
-            <span class="material-symbols-outlined text-title-md text-cyan-ink" aria-hidden="true">shopping_bag</span>
-            <span class="hidden sm:inline">Cart</span>
+          <button id="open-cart-btn" type="button" aria-label="Open My Selections" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+            <span class="material-symbols-outlined text-title-md text-cyan-ink" aria-hidden="true">checklist</span>
+            <span>My Selections</span>
             <span id="cart-count-badge" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-electric-cyan text-on-electric-cyan font-mono text-label-sm tabular-nums">
               <span>0</span>
             </span>
@@ -272,13 +269,14 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
           <h2 id="enquiry-title">Request a quote</h2>
           <p>Choose one or more products and leave your details. We’ll contact you with pricing before you place an order.</p>
           <fieldset><legend>Which products are you interested in?</legend></fieldset>
+          <button type="button" id="review-selections" hidden></button>
           <div class="enquiry-fields">
             <label>Full name<input name="customer" autocomplete="name" maxlength="100" required></label>
             <label>Phone or WhatsApp number<input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="22" required></label>
             <label>City<input name="city" autocomplete="address-level2" maxlength="100" required></label>
           </div>
           <label>Details (optional)<textarea name="notes" rows="3" maxlength="500" placeholder="Tell us about quantities, colours, names or a date you have in mind."></textarea></label>
-          <button type="submit">Send enquiry ↗</button>
+          <button type="submit">Send quote request ↗</button>
           <div role="status"></div>
         </form>
         <div class="flex flex-col gap-gutter-xs mb-gutter-xl max-w-2xl">
@@ -295,7 +293,7 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">1</span>
             <h3 class="font-headline text-title-lg text-light-on-surface">Pick a base or send specs</h3>
             <p class="font-body text-body-md text-light-on-surface-variant">
-              Choose filament colors and custom text on standard items, or attach notes in your booking for bespoke 3D parts.
+              Choose filament colors and custom text on standard items, or add notes to your quote request for bespoke 3D parts.
             </p>
           </article>
 
@@ -340,7 +338,7 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
               </summary>
               <div class="pt-gutter-md">
                 <p class="font-body text-body-md text-light-on-surface-variant">
-                  Standard catalog options can be booked from your cart, while custom-text runs over 14 characters or bespoke 3D geometry receive a written quote and layout check first.
+                  For custom text and bespoke models, we’ll send you the design and quote for approval before printing.
                 </p>
               </div>
             </details>
@@ -352,7 +350,7 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
               </summary>
               <div class="pt-gutter-md">
                 <p class="font-body text-body-md text-light-on-surface-variant">
-                  Submit a booking from your cart. We’ll confirm the final price and shipping separately.
+                  Open My Selections and request a quote. We’ll confirm the final price and shipping separately.
                 </p>
               </div>
             </details>
@@ -472,8 +470,8 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
 
 <a id="modal-quote" class="quote-link" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
         <button id="modal-add-to-cart" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
-          <span>Add to cart</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">playlist_add</span>
+          <span>Add to Quote</span>
         </button>
       </div>
     </div>
@@ -482,21 +480,21 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
   <!-- ===================================================================== -->
   <!-- SLIDE-OVER CART & CHECKOUT HANDOFF DRAWER                             -->
   <!-- ===================================================================== -->
-  <div id="cart-drawer" hidden role="dialog" aria-modal="true" aria-label="Shopping cart" class="fixed inset-0 z-50 flex justify-end bg-light-on-surface/50">
+  <div id="cart-drawer" hidden role="dialog" aria-modal="true" aria-label="My Selections" class="fixed inset-0 z-50 flex justify-end bg-light-on-surface/50">
     <div class="w-full max-w-md bg-light-surface text-light-on-surface border-l border-outline-warm flex flex-col justify-between">
       <!-- Drawer Header -->
       <div class="p-gutter-lg border-b border-outline-warm flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-cyan-ink text-headline-md" aria-hidden="true">shopping_bag</span>
-          <h2 class="font-headline text-title-lg">Your cart</h2>
+          <span class="material-symbols-outlined text-cyan-ink text-headline-md" aria-hidden="true">checklist</span>
+          <h2 class="font-headline text-title-lg">My Selections</h2>
         </div>
-        <button id="close-cart-btn" type="button" aria-label="Close cart" class="w-10 h-10 rounded-full border border-outline-warm bg-warm-white text-light-on-surface inline-flex items-center justify-center hover:border-cyan-ink">
+        <button id="close-cart-btn" type="button" aria-label="Close selections" class="w-10 h-10 rounded-full border border-outline-warm bg-warm-white text-light-on-surface inline-flex items-center justify-center hover:border-cyan-ink">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
         </button>
       </div>
 
       <!-- Cart Items List -->
-      <div id="cart-items" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"><p class="font-body text-body-md text-light-on-surface-variant">Your cart is empty. Pick a 3D model, keychain, or mini bot to get started.</p></div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"><p class="font-body text-body-md text-light-on-surface-variant">No products selected yet. Pick a 3D model, keychain, or mini bot to get started.</p></div>
 
       <!-- Cart Footer & Checkout Handoff -->
       <div class="p-gutter-lg border-t border-outline-warm bg-warm-white flex flex-col gap-gutter-md">
@@ -507,28 +505,16 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
 
 
         <button id="start-checkout-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change disabled:opacity-45" disabled>
-          <span>Book order</span>
+          <span>Request a quote</span>
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
         </button>
 
-        <form hidden id="checkout-handoff-box">
-          <h3>Book your order</h3>
-          <p>We’ll confirm pricing and delivery with you before payment.</p>
-          <label>Full name<input name="customer" required maxlength="100" autocomplete="name"></label>
-          <label>Phone with country code<input name="phone" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" pattern="[+]?[0-9 ]{10,20}"></label>
-          <label>Delivery city<input name="city" required maxlength="100" autocomplete="address-level2"></label>
-          <label>Order notes (optional)<textarea name="notes" maxlength="500" rows="2"></textarea></label>
-          <button type="submit">Confirm booking</button>
-          <p role="alert"></p>
-        </form>
-        <p id="receipt" role="status"></p>
-        <a class="help-link" href="https://wa.me/919043183087" target="_blank" rel="noopener">Questions? WhatsApp +91 90431 83087 ↗</a>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE STOREFRONT SCRIPT (THREE.JS + CART + INTRO + FILTERS)     -->
+  <!-- INTERACTIVE STOREFRONT SCRIPT (THREE.JS + SELECTIONS + FILTERS)     -->
   <!-- ===================================================================== -->
 <dialog id="photo-viewer" aria-labelledby="photo-title">
   <form method="dialog"><h3 id="photo-title"></h3><button aria-label="Close photo">×</button></form>

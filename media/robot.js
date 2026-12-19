@@ -1,6 +1,5 @@
 (() => {
   const canvas = document.querySelector('#bot');
-  const intro = document.querySelector('#curtain-intro');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let renderer;
   try {
@@ -195,7 +194,7 @@
   window.addEventListener('blur',land);
   document.documentElement.addEventListener('pointerleave',land);
   window.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||e.buttons||drag||reduced.matches||intro.open||
+    if(e.pointerType!=='mouse'||e.buttons||drag||reduced.matches||
        e.target.closest('#hero-bot-stage, input, textarea, select, form, [role="dialog"], canvas')) {
       land();
       return;
@@ -210,7 +209,7 @@
     target={x:e.clientX,y:e.clientY};
   });
   function fly(now,dt){
-    if(reduced.matches||intro.open||document.querySelector('[role="dialog"]:not([hidden]),input:focus,textarea:focus')) land();
+    if(reduced.matches||document.querySelector('[role="dialog"]:not([hidden]),input:focus,textarea:focus')) land();
     if(!target && flyer.hidden) return;
     const rect=canvas.getBoundingClientRect();
     const homeX=rect.left+rect.width*.275, homeY=rect.top+rect.height*.5;
@@ -228,7 +227,7 @@
     x+=(tx-x)*ease;
     y+=(ty-y)*ease;
     size+=((returning?homeSize:1.22)-size)*ease;
-    if(returning && (reduced.matches||intro.open||Math.hypot(tx-x,ty-y)<2)){
+    if(returning && (reduced.matches||Math.hypot(tx-x,ty-y)<2)){
       scene.add(base);
       base.position.x=-1.62;
       flyer.hidden=true;
@@ -245,7 +244,7 @@
     requestAnimationFrame(draw);
     const dt=Math.min(.05,(now-last)/1000);
     last=now;
-    if(document.hidden || ((!visible || intro.open) && !target && flyer.hidden)) return;
+    if(document.hidden || (!visible && !target && flyer.hidden)) return;
     if(dancing) beat+=dt*5.5;
     wave=Math.max(0,wave-dt);
     const phase=printFrame(reduced.matches && !dancing ? 8 : beat/5.5);
