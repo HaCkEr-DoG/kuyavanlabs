@@ -337,7 +337,7 @@
               </button>
               <h3 class="font-headline text-title-lg">${product.name}</h3>
               <p class="font-body text-body-md">${product.desc}</p>
-              <a class="quote-link" href="${quote}" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>`;
+              <a class="quote-link" href="${quote}" target="_blank" rel="noopener">Ask about this item on WhatsApp ↗</a>`;
             card.querySelector('button').onclick = () => {
               const viewer = document.querySelector('#photo-viewer');
               viewer.querySelector('img').src = product.photo;
@@ -393,7 +393,7 @@
                 <span>Customize &amp; inspect 3D</span>
               </button>
             </footer>
-            <a class="quote-link" href="${quote}" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
+            <a class="quote-link" href="${quote}" target="_blank" rel="noopener">Ask about this item on WhatsApp ↗</a>
           `;
           card.querySelector(".quote-link").before(selectButton);
           productGrid.appendChild(card);
@@ -610,7 +610,7 @@
       }
       function showSelection(button) {
         const qty = cart.filter(i => i.id === button.dataset.selectProduct).reduce((sum,i)=>sum+i.qty,0);
-        button.textContent = qty ? '✓ Selected (' + qty + ') · Review' : '+ Add to Quote';
+        button.textContent = qty ? '✓ Selected (' + qty + ') · Review' : '+ Add to Cart';
         button.className = qty ? 'select-product selected' : 'select-product';
       }
       function addSelection(product, color = '') {

@@ -2002,3 +2002,11 @@ body input::placeholder,body textarea::placeholder {color:#52463f;opacity:1}
   #open-cart-btn {padding:8px;gap:5px;font-size:12px}
   #open-cart-btn .material-symbols-outlined {display:none}
 }
+
+#cart-drawer :is(#cart-quote,#start-checkout-btn) {
+  display:grid; gap:4px; padding:14px 18px; text-align:left; border-radius:14px;
+  font-size:16px; line-height:1.35;
+}
+#cart-drawer :is(#cart-quote,#start-checkout-btn) small {font-size:14px;font-weight:500}
+#cart-drawer #start-checkout-btn {background:#143c39;color:white}
+#cart-drawer #start-checkout-btn:hover {background:#20564f}

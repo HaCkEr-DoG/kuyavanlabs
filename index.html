@@ -217,7 +217,7 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
                   Workshop catalog
                 </h2>
                 <p class="font-body text-body-md text-light-on-surface-variant">
-                  Select a photo to enlarge it or drag a 3D preview to rotate it. Get a quote on WhatsApp or <a href="#enquiry" style="text-decoration:underline">send a product enquiry</a>.
+                  Select a photo to enlarge it or drag a 3D preview to rotate it. Add items to your cart, then open My Selections to ask for pricing on WhatsApp or <a href="#enquiry" style="text-decoration:underline">use the quote form</a>.
                 </p>
               </div>
               <span id="catalog-count" class="font-mono text-label-sm text-cyan-ink tabular-nums">Showing 13 items</span>
@@ -468,10 +468,10 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
           </div>
         </div>
 
-<a id="modal-quote" class="quote-link" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
+<a id="modal-quote" class="quote-link" target="_blank" rel="noopener">Ask about this item on WhatsApp ↗</a>
         <button id="modal-add-to-cart" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">playlist_add</span>
-          <span>Add to Quote</span>
+          <span>Add to Cart</span>
         </button>
       </div>
     </div>
@@ -498,15 +498,13 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
 
       <!-- Cart Footer & Checkout Handoff -->
       <div class="p-gutter-lg border-t border-outline-warm bg-warm-white flex flex-col gap-gutter-md">
-<a id="cart-quote" class="quote-link" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
-
-
-
-
-
-        <button id="start-checkout-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change disabled:opacity-45" disabled>
-          <span>Request a quote</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        <a id="cart-quote" class="quote-link" target="_blank" rel="noopener">
+          <strong>Chat on WhatsApp ↗</strong>
+          <small>Review and send a message with your items and quantities.</small>
+        </a>
+        <button id="start-checkout-btn" type="button" class="w-full rounded-lg">
+          <strong>Fill out the quote form →</strong>
+          <small>Leave your contact details here. We’ll get back to you with pricing.</small>
         </button>
 
       </div>
@@ -519,6 +517,6 @@ Turn a favourite photo into a glowing 3D print, put your name on a keychain, or 
 <dialog id="photo-viewer" aria-labelledby="photo-title">
   <form method="dialog"><h3 id="photo-title"></h3><button aria-label="Close photo">×</button></form>
   <img alt="">
-  <a class="quote-link" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
+  <a class="quote-link" target="_blank" rel="noopener">Ask about this item on WhatsApp ↗</a>
 </dialog>
 </body></html>
