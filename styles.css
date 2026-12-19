@@ -1948,19 +1948,19 @@ body input::placeholder,body textarea::placeholder {color:#52463f;opacity:1}
 
 #enquiry {
   scroll-margin-top:100px; margin-bottom:48px; padding:clamp(18px,4vw,44px);
-  border-radius:20px; background:linear-gradient(125deg,#19492a,#0a2918 85%); color:#fff9e9; display:grid; gap:20px;
+  border-radius:20px; background:#143c39; color:#fff9e9; display:grid; gap:20px;
   font-size:16px;line-height:1.45; grid-template-columns:minmax(0,1fr);
 }
 #top #enquiry h2 {color:#fff9e9;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1}
-#top #enquiry p {color:#e4edda;max-width:65ch}
+#top #enquiry p {color:#e3f4ee;max-width:65ch}
 #enquiry fieldset,.enquiry-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;min-width:0}
 #enquiry legend {font-weight:700;padding-bottom:12px}
 #enquiry label {display:grid;gap:7px;min-width:0}
-#enquiry fieldset label {display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #77937a;border-radius:9px;cursor:pointer}
-#enquiry fieldset label:hover {border-color:#d1dfbd}
+#enquiry fieldset label {display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #63867f;border-radius:9px;cursor:pointer}
+#enquiry fieldset label:hover {border-color:#a6efda}
 #enquiry input[type=checkbox] {accent-color:#a6efda;width:18px;height:18px;flex:none}
 #enquiry input:not([type=checkbox]),#enquiry textarea {width:100%;padding:12px;border-radius:8px;background:white;color:#132821}
-#enquiry button {justify-self:start;background:#f6eac9;color:#102f1b;border-radius:32px;padding:13px 24px;font-weight:700}
+#enquiry button {justify-self:start;background:#a6efda;color:#102e2c;border-radius:32px;padding:13px 24px;font-weight:700}
 #enquiry button[type=submit]:hover {background:#fff9e9}
 #enquiry button:disabled {opacity:.65}
 #enquiry [role=status]:empty {display:none}
@@ -2009,5 +2009,5 @@ body input::placeholder,body textarea::placeholder {color:#52463f;opacity:1}
   font-size:16px; line-height:1.35;
 }
 #cart-drawer :is(#cart-quote,#start-checkout-btn) small {font-size:14px;font-weight:500}
-#cart-drawer #start-checkout-btn {background:#123d22;color:#fff9e9}
-#cart-drawer #start-checkout-btn:hover {background:#205331}
+#cart-drawer #start-checkout-btn {background:#143c39;color:#fff9e9}
+#cart-drawer #start-checkout-btn:hover {background:#20564f}
