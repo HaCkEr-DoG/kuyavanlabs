@@ -29,6 +29,14 @@
           desc: 'A pocket-sized desk companion with a white shell and expressive blue eyes.'
         },
         {
+          id: 'alex-keychain',
+          name: 'ALEX Name Keychain',
+          category: 'keychains',
+          photo: 'media/alex-keychain.png',
+          availability: 'Made to order',
+          desc: 'Your name in raised white block letters on a black base. Add your preferred name in the quote form.',
+        },
+        {
           id: 'initial-keychain',
           name: 'Initial & Name Keychain',
           category: 'keychains',

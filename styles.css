@@ -1988,14 +1988,14 @@ body input::placeholder,body textarea::placeholder {color:#52463f;opacity:1}
   background:white; cursor:pointer; margin:0;
 }
 #top #enquiry fieldset input[type=checkbox]:checked {
-  border-color:#82baff;
-  background:#075bea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' fill='none' stroke='white' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+  border-color:#ffac72;
+  background:#ffac72 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' fill='none' stroke='%23351a0a' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
 }
-#enquiry fieldset label:has(:checked) {background:#113d78;border-color:#8dc2ff}
+#enquiry fieldset label:has(:checked) {background:rgba(255,161,96,.09);border-color:#ffa568}
 #enquiry fieldset input:focus-visible {outline:3px solid white;outline-offset:3px}
 #enquiry #review-selections {background:none;color:white;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
 #product-grid .select-product {width:100%;padding:11px;border:1px solid currentColor;border-radius:28px;font-weight:700}
-#product-grid .select-product.selected {background:#075bea;color:white}
+#product-grid .select-product.selected {background:#ffede0;color:#6e2c08;border-color:#ed8a48}
 #product-grid .quote-link {margin-top:0}
 #open-cart-btn {white-space:nowrap}
 @media(max-width:550px){
