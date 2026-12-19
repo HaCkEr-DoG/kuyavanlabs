@@ -30,7 +30,7 @@
         },
         {
           id: 'alex-keychain',
-          name: 'ALEX Name Keychain',
+          name: 'Raised Letter Name Keychain',
           category: 'keychains',
           photo: 'media/alex-keychain.png',
           availability: 'Made to order',
@@ -76,7 +76,9 @@
       // Safe storage helpers
       try {
         const saved = sessionStorage.getItem('kuyavan_selections');
-        if (saved) cart = JSON.parse(saved);
+        if (saved) cart = JSON.parse(saved).map(item => ({
+          ...item, name: PRODUCTS.find(product => product.id === item.id)?.name ?? item.name
+        }));
       } catch (e) {}
 
       function saveCart() {
