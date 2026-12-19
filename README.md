@@ -17,7 +17,7 @@ Connect this repository's main branch using the build command `node build.mjs` a
 To download a local Excel report from the authorised Cloudflare account, with Wrangler installed and the Python environment active:
 
 ```sh
-wrangler d1 execute kuyavan-enquiries --remote --command "SELECT * FROM enquiries ORDER BY received_utc" --json | python export_enquiries.py
+wrangler d1 execute kuyavan-enquiries --env production --remote --command "SELECT * FROM enquiries ORDER BY received_utc" --json | python export_enquiries.py
 ```
 
 The report is private/Kuyavan Cloud Enquiries.xlsx. The hosted form writes to D1. The local Python server's Drive folder export covers local records only.

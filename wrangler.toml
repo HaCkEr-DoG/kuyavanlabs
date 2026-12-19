@@ -1,0 +1,8 @@
+name = "kuyavanlabs"
+pages_build_output_dir = "./dist"
+compatibility_date = "2025-04-01"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "kuyavan-enquiries"
+database_id = "0121a3c0-1b11-421d-8d85-94636082eb6e"
