@@ -6,3 +6,6 @@ compatibility_date = "2025-04-01"
 binding = "DB"
 database_name = "kuyavan-enquiries"
 database_id = "0121a3c0-1b11-421d-8d85-94636082eb6e"
+
+[env.production.vars]
+DRIVE_SYNC_FINGERPRINT = "BmTzpY3Iecu8-2jxKLmdTx77mILDvDEwN2PppSFh5CU="
