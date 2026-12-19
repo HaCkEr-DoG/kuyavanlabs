@@ -1,0 +1,13 @@
+import { mkdirSync, copyFileSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+const files = ['index.html','script.js','styles.css'];
+const contents = files.map(file => readFileSync(file,'utf8')).join('\n');
+const assets = new Set(contents.match(/media\/[\w.-]+/g));
+assets.add('media/three-LICENSE.txt');
+rmSync('dist',{recursive:true,force:true});
+mkdirSync('dist/media',{recursive:true});
+for (const file of [...files,...assets]) copyFileSync(file,'dist/'+file);
+writeFileSync('dist/404.html','<h1>Page not found</h1><a href="/">Kuyavan Labs</a>');
+writeFileSync('dist/_routes.json',JSON.stringify({version:1,include:['/api/*'],exclude:[]}));
+const products = Object.fromEntries(Array.from(contents.matchAll(/id: '([^']+)',\s+name: '([^']+)'/g),m=>[m[1],m[2]]));
+if (!Object.keys(products).length) throw Error('Product list missing');
+writeFileSync('catalog.json',JSON.stringify(products,null,2)+'\n');

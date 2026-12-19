@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS enquiries (
+  reference TEXT PRIMARY KEY,
+  received_utc TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  customer TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  city TEXT NOT NULL,
+  notes TEXT NOT NULL,
+  selections TEXT NOT NULL
+);
