@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuyavan Labs — 3D Models, Custom Keychains &amp; Mini Assistive Bots</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="media/three.min.js"></script><script defer src="media/robot.js"></script><script defer src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<link rel="icon" type="image/png" href="media/k-icon.png">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-electric-cyan selection:text-on-electric-cyan">
+
+
+<dialog id="curtain-intro" aria-label="Welcome to Kuyavan Labs">
+<video playsinline muted preload="auto" src="media/opening.mp4"></video>
+<button id="skip-intro-btn">Skip intro ↗</button>
+</dialog>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN STOREFRONT SHELL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="min-h-[1024px] flex flex-col bg-light-surface text-light-on-surface">
+
+    <!-- Persistent Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-outline-warm bg-light-surface/95">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="brand-logo"><img src="media/kuyavan-labs.svg" alt="Kuyavan Labs"></a>
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#categories" class="font-label text-label-lg text-light-on-surface-variant hover:text-cyan-ink transition-colors duration-state-change">Categories</a>
+          <a href="#before-after" class="font-label text-label-lg text-light-on-surface-variant hover:text-cyan-ink transition-colors duration-state-change">Lithophanes</a>
+          <a href="#shop" class="font-label text-label-lg text-light-on-surface-variant hover:text-cyan-ink transition-colors duration-state-change">Shop</a>
+          <a href="#custom-orders" class="font-label text-label-lg text-light-on-surface-variant hover:text-cyan-ink transition-colors duration-state-change">Custom orders</a>
+          <a href="#faq" class="font-label text-label-lg text-light-on-surface-variant hover:text-cyan-ink transition-colors duration-state-change">FAQs</a>
+          <a href="#contact" class="font-label text-label-lg">Contact</a>
+        </nav>
+
+        <!-- Global Actions: Cart + Mobile Menu -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-cart-btn" type="button" aria-label="Open shopping cart" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+            <span class="material-symbols-outlined text-title-md text-cyan-ink" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-count-badge" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-electric-cyan text-on-electric-cyan font-mono text-label-sm tabular-nums">
+              <span>0</span>
+            </span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-warm bg-warm-white text-light-on-surface hover:border-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-outline-warm bg-warm-white px-gutter-md py-gutter-md">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-sm">
+          <a href="#categories" class="py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-cyan-ink">Categories</a>
+          <a href="#before-after" class="py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-cyan-ink">Lithophanes</a>
+          <a href="#shop" class="py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-cyan-ink">Shop</a>
+          <a href="#custom-orders" class="py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-cyan-ink">Custom orders</a>
+          <a href="#faq" class="py-gutter-sm font-label text-label-lg text-light-on-surface hover:text-cyan-ink">FAQs</a>
+          <a href="#contact" class="font-label text-label-lg">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- =================================================================== -->
+      <!-- HERO SECTION                                                        -->
+      <!-- =================================================================== -->
+      <section class="border-b border-outline-warm bg-light-surface">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+You dream it.<br><span class="text-cyan-ink">We print it.</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+Turn a favourite photo into a glowing 3D print, put your name on a keychain, or meet our mini assistive bots.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#shop" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+                <span>Shop all</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <button type="button" data-filter-cat="mini-bots" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-cyan-ink hover:text-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+                <span class="material-symbols-outlined text-title-md text-cyan-ink" aria-hidden="true">smart_toy</span>
+                <span>Meet the mini bots</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Friendly Dancing / Interactive Robot Character Frame -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div id="hero-bot-stage" class="relative w-full max-w-md rounded-xl border border-outline-warm bg-warm-white p-gutter-md overflow-hidden">
+              
+              <div id="hero-bot-parallax" class="rounded-lg overflow-hidden bg-warm-cream transition-transform duration-state-change ease-state-change">
+<canvas id="bot" tabindex="0" role="button" aria-label="3D robot beside a working 3D printer. Arrow keys rotate, Enter makes it wave."></canvas>
+<img hidden id="bot-still" src="media/robot-render.jpg" alt="White Kuyavan Labs robot">
+<p id="bot-hint">Drag to rotate · Tap for a smile and wave</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CATEGORY CARDS                                                      -->
+      <!-- =================================================================== -->
+      <section id="categories" class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Shop by category
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Jump straight into a category to inspect 3D models or personalize an item.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <button type="button" data-filter-cat="3d-models" class="text-left h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-warm-white text-light-on-surface border border-outline-warm transition-colors duration-state-change ease-state-change hover:border-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+              </span>
+              <span class="material-symbols-outlined text-cyan-ink" aria-hidden="true">arrow_forward</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg">Custom 3D Models &amp; Lithophanes</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Backlit photo lithophanes, desk organizers, and bespoke prints inspected in 3D before production.
+              </p>
+            </div>
+          </button>
+
+          <button type="button" data-filter-cat="keychains" class="text-left h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-warm-white text-light-on-surface border border-outline-warm transition-colors duration-state-change ease-state-change hover:border-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">key</span>
+              </span>
+              <span class="material-symbols-outlined text-cyan-ink" aria-hidden="true">arrow_forward</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg">Personalized Keychains</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Choose a bold initial or a snowflake design, personalised with your name.
+              </p>
+            </div>
+          </button>
+
+          <button type="button" data-filter-cat="mini-bots" class="text-left h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-warm-white text-light-on-surface border border-outline-warm transition-colors duration-state-change ease-state-change hover:border-cyan-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">precision_manufacturing</span>
+              </span>
+              
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg">Assistive Mini Bots</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Friendly desk companions designed for tactile reminders, timer cues, and small-task support.
+              </p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BEFORE & AFTER: 3D PHOTO LITHOPHANE SHOWCASE                        -->
+      <!-- =================================================================== -->
+      <section id="before-after" class="border-t border-b border-outline-warm bg-warm-white">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+                Hold a memory up to the light.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                We print your photo in layers of varying thickness. Light shines through the thinner areas and casts shadows in the thicker ones, revealing the portrait. This is called a lithophane.
+              </p>
+            </div>
+
+            
+            
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <button type="button" data-open-product="lithophane-frame" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">3d_rotation</span>
+                <span>Customize a 3D lithophane</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 portrait-pair">
+            <figure><img src="media/original-portrait.png" alt="A father kissing his baby on the cheek"><figcaption>Original photo</figcaption></figure>
+            <figure><img src="media/print.png" alt="The same portrait printed in relief and held up to the light"><figcaption>Backlit 3D print</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- FEATURED SHOP & INTERACTIVE 3D CATALOG                              -->
+      <!-- =================================================================== -->
+      <section id="shop" class="border-b border-outline-warm bg-light-surface">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+
+          <!-- Catalog Header + Controls -->
+          <div class="flex flex-col gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                  Workshop catalog
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Select a photo to enlarge it or drag a 3D preview to rotate it. Get a quote on WhatsApp or <a href="#enquiry" style="text-decoration:underline">send a product enquiry</a>.
+                </p>
+              </div>
+              <span id="catalog-count" class="font-mono text-label-sm text-cyan-ink tabular-nums">Showing 13 items</span>
+            </div>
+
+            <!-- Filter Pills, Search & Sort -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Product categories">
+                <button type="button" data-cat-tab="all" class="cat-tab px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">All</button>
+                <button type="button" data-cat-tab="3d-models" class="cat-tab px-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg hover:border-cyan-ink transition-colors duration-state-change">3D Models</button>
+                <button type="button" data-cat-tab="keychains" class="cat-tab px-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg hover:border-cyan-ink transition-colors duration-state-change">Keychains</button>
+                <button type="button" data-cat-tab="mini-bots" class="cat-tab px-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg hover:border-cyan-ink transition-colors duration-state-change">Mini Bots</button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                <label class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
+                  <input id="catalog-search" type="search" placeholder="Search models, bots..." aria-label="Search products" class="w-full sm:w-60 pl-10 pr-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-cyan-ink focus:ring-1 focus:ring-cyan-ink">
+                </label>
+
+                <select id="catalog-sort" aria-label="Sort products" class="px-gutter-md py-gutter-sm rounded-full border border-outline-warm bg-warm-white text-light-on-surface font-label text-label-lg focus:border-cyan-ink focus:ring-1 focus:ring-cyan-ink">
+                  <option value="featured">Sort: Featured</option>
+<option value="az">Name A–Z</option>
+<option value="za">Name Z–A</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Grid (Populated by JS) -->
+          <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+
+          <!-- Empty Filter State -->
+          <div id="catalog-empty" hidden class="p-gutter-xl rounded-lg border border-outline-warm bg-warm-white text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg text-cyan-ink" aria-hidden="true">inventory_2</span>
+            <p class="font-title text-title-lg text-light-on-surface">No workshop items match that filter.</p>
+            <button id="reset-filters-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+              Show all products
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- HOW CUSTOM ORDERS WORK                                              -->
+      <!-- =================================================================== -->
+      <section id="custom-orders" class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+        <form id="enquiry" aria-labelledby="enquiry-title">
+          <h2 id="enquiry-title">Request a quote</h2>
+          <p>Choose one or more products and leave your details. We’ll contact you with pricing before you place an order.</p>
+          <fieldset><legend>Which products are you interested in?</legend></fieldset>
+          <div class="enquiry-fields">
+            <label>Full name<input name="customer" autocomplete="name" maxlength="100" required></label>
+            <label>Phone or WhatsApp number<input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="22" required></label>
+            <label>City<input name="city" autocomplete="address-level2" maxlength="100" required></label>
+          </div>
+          <label>Details (optional)<textarea name="notes" rows="3" maxlength="500" placeholder="Tell us about quantities, colours, names or a date you have in mind."></textarea></label>
+          <button type="submit">Send enquiry ↗</button>
+          <div role="status"></div>
+        </form>
+        <div class="flex flex-col gap-gutter-xs mb-gutter-xl max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            How custom orders work
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Start with a name, a photo or a sketch. Send it to us on WhatsApp and we’ll help you choose the size, finish and colours.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-warm-white border border-outline-warm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">1</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface">Pick a base or send specs</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Choose filament colors and custom text on standard items, or attach notes in your booking for bespoke 3D parts.
+            </p>
+          </article>
+
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-warm-white border border-outline-warm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md">2</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface">Quote &amp; tolerance check</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              For custom designs, we review wall thickness, tolerances, and print time, then send a clear quote for your approval.
+            </p>
+          </article>
+
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-warm-white border border-outline-warm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-workshop-lime text-on-workshop-lime font-mono text-mono-md">3</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface">Printed, tested &amp; packed</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Every keychain, lithophane, and assistive mini bot is hand-inspected on our workbench before shipping.
+            </p>
+          </article>
+        </div>
+      </section>
+
+
+      <!-- =================================================================== -->
+      <!-- FAQS                                                                -->
+      <!-- =================================================================== -->
+      <section id="faq" class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Common questions
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Answers about materials, custom quotes, and how orders work.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <details class="group rounded-md border border-outline-warm bg-warm-white text-light-on-surface p-gutter-lg" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink rounded-sm">
+                <span class="font-title text-title-md">Do custom keychains or 3D models need approval before printing?</span>
+                <span class="material-symbols-outlined text-cyan-ink transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Standard catalog options can be booked from your cart, while custom-text runs over 14 characters or bespoke 3D geometry receive a written quote and layout check first.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-md border border-outline-warm bg-warm-white text-light-on-surface p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink rounded-sm">
+                <span class="font-title text-title-md">Are payments and shipping live on this page?</span>
+                <span class="material-symbols-outlined text-cyan-ink transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Submit a booking from your cart. We’ll confirm the final price and shipping separately.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-md border border-outline-warm bg-warm-white text-light-on-surface p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink rounded-sm">
+                <span class="font-title text-title-md">Which photo should I choose for a lithophane?</span>
+                <span class="material-symbols-outlined text-cyan-ink transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md">
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Choose a sharp photo with clear faces and a simple background. Send the original file so we can keep details like curls, smiles and tiny fingers.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- WORKSHOP FOOTER                                                       -->
+    <!-- ===================================================================== -->
+    <footer id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div>
+          <a href="#top" class="brand-logo"><img src="media/kuyavan-labs.svg" alt="Kuyavan Labs"></a>
+          <p>Chennai, Tamil Nadu, India</p>
+        </div>
+        <div class="contact-links">
+          <h2 id="contact-title">Contact</h2>
+          <a href="https://wa.me/919043183087" target="_blank" rel="noopener noreferrer">WhatsApp +91 90431 83087 ↗</a>
+          <a href="mailto:kuyavanlabs@gmail.com">kuyavanlabs@gmail.com</a>
+          <a href="https://www.instagram.com/kuyavanlabs/" target="_blank" rel="noopener noreferrer">Instagram @kuyavanlabs ↗</a>
+        </div>
+        <div>
+          <h2>Custom orders</h2>
+          <p>Made-to-order items ship after you approve the quote and design.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT DETAIL & 3D CUSTOMIZER MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-product-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/55">
+    <div class="w-full max-w-4xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface text-light-on-surface border border-outline-warm grid grid-cols-1 md:grid-cols-12">
+      <!-- Interactive 3D Stage -->
+      <div class="md:col-span-6 bg-warm-cream text-light-on-surface p-gutter-lg flex flex-col justify-between gap-gutter-md border-b md:border-b-0 md:border-r border-outline-warm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="modal-3d-badge" class="font-mono text-label-sm text-cyan-ink">INTERACTIVE 3D VIEW</span>
+          <span id="modal-keychain-preview" hidden class="px-gutter-sm py-gutter-xs rounded-full bg-workshop-lime text-on-workshop-lime font-mono text-label-sm"></span>
+        </div>
+
+        <div id="modal-3d-canvas-wrap" class="relative w-full h-72 rounded-lg bg-light-surface border border-outline-warm overflow-hidden cursor-grab active:cursor-grabbing">
+          <canvas id="modal-3d-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <button id="modal-rot-left" type="button" aria-label="Rotate left" class="w-9 h-9 rounded-full border border-outline-warm bg-light-surface text-light-on-surface hover:border-cyan-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_left</span>
+            </button>
+            <button id="modal-rot-right" type="button" aria-label="Rotate right" class="w-9 h-9 rounded-full border border-outline-warm bg-light-surface text-light-on-surface hover:border-cyan-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_right</span>
+            </button>
+            <button id="modal-zoom-in" type="button" aria-label="Zoom in" class="w-9 h-9 rounded-full border border-outline-warm bg-light-surface text-light-on-surface hover:border-cyan-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span>
+            </button>
+            <button id="modal-zoom-out" type="button" aria-label="Zoom out" class="w-9 h-9 rounded-full border border-outline-warm bg-light-surface text-light-on-surface hover:border-cyan-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_out</span>
+            </button>
+          </div>
+          <button id="modal-reset-cam" type="button" class="font-mono text-label-sm text-cyan-ink hover:underline">Reset view</button>
+        </div>
+      </div>
+
+      <!-- Product Options & Add to Cart -->
+      <div class="md:col-span-6 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="modal-availability" class="self-start px-gutter-sm py-gutter-xs rounded-full bg-workshop-lime text-on-workshop-lime font-mono text-label-sm">Made to order</span>
+              <h3 id="modal-product-title" class="font-headline text-headline-md text-light-on-surface">Product Title</h3>
+
+            </div>
+            <button id="close-modal-btn" type="button" aria-label="Close product details" class="w-10 h-10 rounded-full border border-outline-warm bg-warm-white text-light-on-surface inline-flex items-center justify-center hover:border-cyan-ink">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <p id="modal-product-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+
+          <!-- Color / Filament Selector -->
+          <div id="modal-finish" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Filament finish</span>
+            <div id="modal-color-options" class="flex flex-wrap gap-gutter-sm">
+              <button type="button" data-color-name="Black" data-color-hex="#202020" class="color-opt px-gutter-md py-gutter-xs rounded-full border border-cyan-ink bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Black</button>
+              <button type="button" data-color-name="White" data-color-hex="#FAFAF8" class="color-opt px-gutter-md py-gutter-xs rounded-full border border-outline-warm bg-warm-cream text-light-on-surface font-label text-label-lg">White</button>
+              <button type="button" data-color-name="Brown" data-color-hex="#804928" class="color-opt px-gutter-md py-gutter-xs rounded-full border border-outline-warm bg-warm-cream text-light-on-surface font-label text-label-lg">Brown</button>
+            </div>
+          </div>
+
+          <!-- Custom Keychain Text (shown for keychains) -->
+          <div id="modal-custom-text-wrap" hidden class="flex flex-col gap-gutter-xs">
+            <label for="modal-custom-text" class="font-label text-label-lg text-light-on-surface">Custom engraved text (up to 14 chars)</label>
+            <input id="modal-custom-text" type="text" maxlength="14" placeholder="e.g. KUYAVAN" class="px-gutter-md py-gutter-sm rounded-md border border-outline-warm bg-warm-white text-light-on-surface font-mono text-mono-md focus:border-cyan-ink focus:ring-1 focus:ring-cyan-ink">
+          </div>
+
+          <div id="modal-note-wrap" class="p-gutter-md rounded-md bg-warm-cream border border-outline-warm">
+            <p id="modal-shipping-note" class="font-body text-body-md text-light-on-surface-variant">
+              We’ll confirm the production time and price before printing.
+            </p>
+          </div>
+        </div>
+
+<a id="modal-quote" class="quote-link" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
+        <button id="modal-add-to-cart" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-ink">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+          <span>Add to cart</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART & CHECKOUT HANDOFF DRAWER                             -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer" hidden role="dialog" aria-modal="true" aria-label="Shopping cart" class="fixed inset-0 z-50 flex justify-end bg-light-on-surface/50">
+    <div class="w-full max-w-md bg-light-surface text-light-on-surface border-l border-outline-warm flex flex-col justify-between">
+      <!-- Drawer Header -->
+      <div class="p-gutter-lg border-b border-outline-warm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-cyan-ink text-headline-md" aria-hidden="true">shopping_bag</span>
+          <h2 class="font-headline text-title-lg">Your cart</h2>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Close cart" class="w-10 h-10 rounded-full border border-outline-warm bg-warm-white text-light-on-surface inline-flex items-center justify-center hover:border-cyan-ink">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"><p class="font-body text-body-md text-light-on-surface-variant">Your cart is empty. Pick a 3D model, keychain, or mini bot to get started.</p></div>
+
+      <!-- Cart Footer & Checkout Handoff -->
+      <div class="p-gutter-lg border-t border-outline-warm bg-warm-white flex flex-col gap-gutter-md">
+<a id="cart-quote" class="quote-link" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
+
+
+
+
+
+        <button id="start-checkout-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change disabled:opacity-45" disabled>
+          <span>Book order</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <form hidden id="checkout-handoff-box">
+          <h3>Book your order</h3>
+          <p>We’ll confirm pricing and delivery with you before payment.</p>
+          <label>Full name<input name="customer" required maxlength="100" autocomplete="name"></label>
+          <label>Phone with country code<input name="phone" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" pattern="[+]?[0-9 ]{10,20}"></label>
+          <label>Delivery city<input name="city" required maxlength="100" autocomplete="address-level2"></label>
+          <label>Order notes (optional)<textarea name="notes" maxlength="500" rows="2"></textarea></label>
+          <button type="submit">Confirm booking</button>
+          <p role="alert"></p>
+        </form>
+        <p id="receipt" role="status"></p>
+        <a class="help-link" href="https://wa.me/919043183087" target="_blank" rel="noopener">Questions? WhatsApp +91 90431 83087 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE STOREFRONT SCRIPT (THREE.JS + CART + INTRO + FILTERS)     -->
+  <!-- ===================================================================== -->
+<dialog id="photo-viewer" aria-labelledby="photo-title">
+  <form method="dialog"><h3 id="photo-title"></h3><button aria-label="Close photo">×</button></form>
+  <img alt="">
+  <a class="quote-link" target="_blank" rel="noopener">Get a quote on WhatsApp ↗</a>
+</dialog>
+</body></html>
